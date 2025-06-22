@@ -5,7 +5,7 @@ import { NavLink, useLocation } from "react-router-dom";
 import { RouteElement, RouteItem, RouterConfig, getRoutes } from "../!autogen/Router";
 import { Breadcrumb, Menu } from 'antd';
 import { ItemType, MenuItemType } from "antd/es/menu/interface";
-import { AppRouterConfig } from '../config/AppConfig';
+import { AppRouterConfig } from '../config/AppRouterConfig';
 import { useEffect, useMemo, useState } from 'react';
 import { ChoccyAdmin } from '../!autogen/api';
 import UserProfile = ChoccyAdmin.Server.Controllers.UserController.UserProfile;
@@ -29,11 +29,16 @@ function parse(profile: UserProfile, items: RouterConfig, router: RouteItem, bas
     }
   }
 
-  return {
-    key,
-    label: router.children ? item?.label : <NavLink to={key}>{item?.label}</NavLink>,
-    icon: item?.icon,
-    children: router.children?.map(r => parse(profile, items, r, key)).filter(x => x !== undefined)
+  const children = router.children?.map(r => parse(profile, items, r, key)).filter(x => x !== undefined)!;
+  if ((!router.children || router.children.length == 0) || children?.length > 0) {
+    return {
+      key,
+      label: router.children ? item?.label : <NavLink to={key}>{item?.label}</NavLink>,
+      icon: item?.icon,
+      children: children
+    }
+  } else {
+    return undefined;
   }
 };
 
@@ -60,6 +65,7 @@ function getOpenKeys(path: string): string[] {
 }
 
 export function AppMenu(props: {
+  className?: string;
   profile: UserProfile,
   config: RouterConfig,
   selectedKeys: [string],
@@ -78,6 +84,7 @@ export function AppMenu(props: {
 
   return <>
     <Menu
+      className={props.className}
       theme="light"
       mode="inline"
       openKeys={openKeys}

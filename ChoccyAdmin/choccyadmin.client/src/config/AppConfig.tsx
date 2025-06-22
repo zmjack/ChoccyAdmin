@@ -1,38 +1,17 @@
-import {
-  UploadOutlined,
-  VideoCameraOutlined,
-} from '@ant-design/icons';
-import { createRouterConfig, RouterConfig } from '../!autogen/Router';
-import Home from '../pages/Home';
-import WeatherAdminPanel from '../pages/WeatherAdminPanel';
-import WeatherAnyPanel from '../pages/WeatherAnyPanel';
-import WeatherUserPanel from '../pages/WeatherUserPanel';
+import { ReactNode } from 'react';
+import LogoSrc from '../assets/vite.svg';
 
-export const AppConfig =
+type AppConfig = {
+  debug: boolean,
+  appName: string,
+  loginLogo: ReactNode,
+  version?: string,
+}
+
+export const AppConfig: AppConfig =
 {
-  appName: "ChoccyAdmin"
+  debug: true,
+  appName: "ChoccyAdmin",
+  loginLogo: <img src={LogoSrc} height={60} alt="" />,
+  version: 'Powered by ChoccyAdmin v1.0.0',
 };
-
-export const AppRouterConfig: RouterConfig = createRouterConfig({
-  '/': {
-    label: 'Home',
-    icon: <VideoCameraOutlined />,
-    element: <Home />
-  },
-  '/weather': {
-    label: 'Weather',
-    icon: <UploadOutlined />
-  },
-  '/weather/admin': {
-    label: 'Admin',
-    element: <WeatherAdminPanel />
-  },
-  '/weather/user': {
-    label: 'User',
-    element: <WeatherUserPanel />
-  },
-  '/weather/any': {
-    label: 'Any',
-    element: <WeatherAnyPanel />
-  },
-});

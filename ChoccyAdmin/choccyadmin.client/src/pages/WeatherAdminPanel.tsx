@@ -4,7 +4,7 @@ import { ChoccyAdmin } from '../!autogen/api';
 let api = new ChoccyAdmin.Server.App.Controllers.WeatherAdminController();
 
 function WeatherAdminPanel() {
-  const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.WeatherForecast[] | undefined>();
+  const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.App.Models.WeatherForecast[] | undefined>();
 
   useEffect(() => {
     api.get().then(response => setForecasts(response));

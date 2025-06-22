@@ -7,7 +7,7 @@ import {
   AppMenu,
   AppMenuBreadcrumb
 } from './!framework/AppMenu';
-import { AppRouterConfig } from './config/AppConfig';
+import { AppRouterConfig } from './config/AppRouterConfig';
 import { ChoccyAdmin } from './!autogen/api';
 import UserController = ChoccyAdmin.Server.Controllers.UserController;
 import { TopMenu } from './!framework/TopMenu';
@@ -35,15 +35,16 @@ const App: React.FC = () => {
     {
       profile ? (
         <Layout>
-          <Sider theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
+          <Sider className="sidebar" theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
             <NavLink to="/">
-              <div className="logo">
+              <div className="logo user-select-none">
                 <img src={LogoSVG} alt={AppConfig.appName} />
                 <span className="app-name">{AppConfig.appName}</span>
               </div>
             </NavLink>
 
             <AppMenu
+              className="sidebar user-select-none"
               profile={profile}
               config={AppRouterConfig}
               selectedKeys={[location.pathname]}

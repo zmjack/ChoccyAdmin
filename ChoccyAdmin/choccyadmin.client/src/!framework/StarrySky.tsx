@@ -38,7 +38,7 @@ class Star {
     this.orbitX = width / 2;
     this.orbitY = height / 2;
     this.timePassed = random(0, maxStars);
-    this.speed = random(this.orbitRadius) / 2000000;
+    this.speed = random(this.orbitRadius) / 500000;
     this.alpha = random(2, 10) / 10;
   }
 
@@ -69,6 +69,7 @@ export function StarrySky(props: {
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const _stars = useRef<Star[]>([]);
   const hue = useRef<number>(props.hue);
+  const load = useRef(false);
 
   useEffect(() => {
     hue.current = props.hue;
@@ -101,8 +102,22 @@ export function StarrySky(props: {
   }, [props.hue]);
 
   useEffect(() => {
-    const frame = () => {
+    if (load.current) return;
+
+    const fps = 60;
+    const frame_interval = (1000 / fps);
+    let lastFrame = 0;
+
+    const update = () => {
       if (!canvas) return;
+
+      const time = new Date().valueOf();
+      if (time - lastFrame < frame_interval) {
+        requestAnimationFrame(update);
+        return;
+      }
+      lastFrame = time;
+
       const ctx = canvas.current?.getContext('2d')!;
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 0.8;
@@ -112,9 +127,10 @@ export function StarrySky(props: {
       for (let i = 0; i < _stars.current.length; i++) {
         _stars.current[i].frame(ctx, starCanvas);
       };
-      window.requestAnimationFrame(frame);
+      window.requestAnimationFrame(update);
     };
-    frame();
+    update();
+    load.current = true;
   }, [canvas]);
 
   return <canvas

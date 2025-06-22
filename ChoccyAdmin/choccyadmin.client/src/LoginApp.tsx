@@ -1,18 +1,17 @@
 import { Button, Card, Form, Input } from 'antd';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import LogoSVG from './assets/logo.svg';
 import { LockOutlined, UserOutlined } from '@ant-design/icons';
 import { StarrySky } from './!framework/StarrySky';
 import { WindowEvent } from './!framework/WindowEvent';
 import { AppConfig } from './config/AppConfig';
 import { useLocation } from 'react-router-dom';
+import { FpsCounter } from './!framework/FpsCounter';
 import { ChoccyAdmin } from './!autogen/api';
 import LoginError = ChoccyAdmin.Server.Controllers.AccountController.LoginError;
 
 const LoginApp: React.FC = () => {
   const location = useLocation();
   const err = useMemo(() => new URLSearchParams(location.search).get('err'), [location]);
-
   const form = useRef<HTMLFormElement>(null);
 
   const [userName, setUserName] = useState("");
@@ -22,6 +21,7 @@ const LoginApp: React.FC = () => {
   const [bgHeight, setBgHeight] = useState(window.innerHeight);
   const [stars, setStars] = useState(1000);
   const [hue, setHue] = useState(222);
+  const [fps, setFps] = useState(0);
 
   useEffect(() => {
     document.getElementById('userName')?.focus();
@@ -35,11 +35,25 @@ const LoginApp: React.FC = () => {
       }} />
       <StarrySky width={bgWidth} height={bgHeight} stars={stars} hue={hue}></StarrySky>
     </div>
+    {
+      AppConfig.debug ? (<>
+        <div style={{ color: 'white', position: 'fixed' }}>
+          <FpsCounter onFpsChange={fps => setFps(fps)} />
+          <div>FPS: {fps}</div>
+          <div>Stars:
+            <input type="number" step="100" value={stars} onChange={e => setStars(parseInt(e.target.value))} />
+          </div>
+          <div>Hue:
+            <input type="number" step="1" value={hue} onChange={e => setHue(parseInt(e.target.value))} />
+          </div>
+        </div>
+      </>) : undefined
+    }
     <div className="login-background-light" style={{ left: -300 }}></div>
 
     <div className="form-login-main">
       <div className="login-logo">
-        <img src={LogoSVG} height="60" alt="" />
+        {AppConfig.loginLogo}
       </div>
 
       <form ref={form} method="post" action={`/Account/Login${location.search}`} style={{ display: 'none' }}>
@@ -53,7 +67,7 @@ const LoginApp: React.FC = () => {
           onFinish={() => form.current?.submit()}
         >
           <Form.Item>
-            <div className="login-text">
+            <div className="login-text user-select-none">
               {AppConfig.appName}
             </div>
             <div className="login-err-text">
@@ -100,20 +114,17 @@ const LoginApp: React.FC = () => {
         </Form>
       </Card>
 
-      <Card size="small" className="login-card">
-        <div className="login-version">
-          Powered by ChoccyAdmin v1.0.0
-        </div>
-      </Card>
-
-      {/*<Card size="small" className="login-card">*/}
-      {/*  <div className="login-version">*/}
-      {/*    DEBUG*/}
-      {/*  </div>*/}
-      {/*  <input type="number" step="100" value={stars} onChange={e => setStars(parseInt(e.target.value))} />*/}
-      {/*  <input type="number" step="1" value={hue} onChange={e => setHue(parseInt(e.target.value))} />*/}
-      {/*</Card>*/}
-
+      {
+        AppConfig.version ? (
+          <Card size="small" className="login-card">
+            <div className="login-version user-select-none">
+              {
+                AppConfig.version
+              }
+            </div>
+          </Card>
+        ) : undefined
+      }
     </div >
   </div >;
 };

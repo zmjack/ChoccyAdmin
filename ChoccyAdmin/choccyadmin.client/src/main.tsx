@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './assets/index.css'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { getRoutes } from './!autogen/Router';
-import { AppRouterConfig } from './config/AppConfig';
+import { AppRouterConfig } from './config/AppRouterConfig';
 
 const router = createBrowserRouter(getRoutes(AppRouterConfig));
 
