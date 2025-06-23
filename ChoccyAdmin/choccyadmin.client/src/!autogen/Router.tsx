@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
-import { RouteObject } from "react-router-dom";
-import App from '../App'
+import { ReactNode } from 'react';
+import { RouteObject } from 'react-router-dom';
+import App from '../App';
 import LoginApp from '../LoginApp';
+import NotFound from '../pages/NotFound';
 
 export type RouteElement = {
   label: string,
@@ -58,6 +59,9 @@ export function getRoutes(config: RouterConfig): RouteItem[] {
   }, {
     path: '/login',
     element: <LoginApp />
+  }, {
+    path: '*',
+    element: <NotFound />
   }]
 };
 

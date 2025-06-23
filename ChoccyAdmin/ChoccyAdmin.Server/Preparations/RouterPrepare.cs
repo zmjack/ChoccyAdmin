@@ -141,10 +141,11 @@ public class RouterPrepare : IDesignTimePrepareFactory
 {indent}}}";
         }
 
-        var code = $@"import {{ ReactNode }} from ""react"";
-import {{ RouteObject }} from ""react-router-dom"";
-import App from '../App'
+        var code = $@"import {{ ReactNode }} from 'react';
+import {{ RouteObject }} from 'react-router-dom';
+import App from '../App';
 import LoginApp from '../LoginApp';
+import NotFound from '../pages/NotFound';
 
 export type RouteElement = {{
   label: string,
@@ -169,6 +170,9 @@ export function getRoutes(config: RouterConfig): RouteItem[] {{
   return [{CodeRoutes(root, new Indent(1, 2))}, {{
     path: '/login',
     element: <LoginApp />
+  }}, {{
+    path: '*',
+    element: <NotFound />
   }}]
 }};
 

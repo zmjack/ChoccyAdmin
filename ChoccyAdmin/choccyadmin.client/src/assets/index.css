@@ -81,6 +81,15 @@ html, body {
     box-shadow: 4px 2px 2px -3px #999999;
 }
 
+.center {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+}
+
 .sidebar {
     overflow-y: auto;
     bottom: 0;
