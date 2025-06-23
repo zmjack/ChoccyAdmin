@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 
+const fps = 60;
+
 class Star {
   private orbitRadius: number;
   private radius: number;
@@ -38,7 +40,7 @@ class Star {
     this.orbitX = width / 2;
     this.orbitY = height / 2;
     this.timePassed = random(0, maxStars);
-    this.speed = random(this.orbitRadius) / 500000;
+    this.speed = random(this.orbitRadius) / (8000 * fps);
     this.alpha = random(2, 10) / 10;
   }
 
@@ -104,7 +106,6 @@ export function StarrySky(props: {
   useEffect(() => {
     if (load.current) return;
 
-    const fps = 60;
     const frame_interval = (1000 / fps);
     let lastFrame = 0;
 

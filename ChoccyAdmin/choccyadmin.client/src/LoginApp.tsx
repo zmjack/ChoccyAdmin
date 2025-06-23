@@ -19,7 +19,7 @@ const LoginApp: React.FC = () => {
 
   const [bgWidth, setBgWidth] = useState(window.innerWidth);
   const [bgHeight, setBgHeight] = useState(window.innerHeight);
-  const [stars, setStars] = useState(1000);
+  const [stars, setStars] = useState(Math.round(Math.sqrt(window.innerWidth * window.innerHeight) / 5));
   const [hue, setHue] = useState(222);
   const [fps, setFps] = useState(0);
 
@@ -32,6 +32,7 @@ const LoginApp: React.FC = () => {
       <WindowEvent onResize={() => {
         setBgWidth(window.innerWidth);
         setBgHeight(window.innerHeight);
+        setStars(Math.round(Math.sqrt(window.innerWidth * window.innerHeight) / 5));
       }} />
       <StarrySky width={bgWidth} height={bgHeight} stars={stars} hue={hue}></StarrySky>
     </div>
@@ -64,7 +65,10 @@ const LoginApp: React.FC = () => {
       <Card className="login-card">
         <Form
           autoComplete="off"
-          onFinish={() => form.current?.submit()}
+          onFinish={() => {
+            form.current?.submit();
+            setLogin(true);
+          }}
         >
           <Form.Item>
             <div className="login-text user-select-none">
