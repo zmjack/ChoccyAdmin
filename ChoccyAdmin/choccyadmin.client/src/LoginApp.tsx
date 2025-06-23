@@ -16,6 +16,7 @@ const LoginApp: React.FC = () => {
 
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
+  const [login, setLogin] = useState(false);
 
   const [bgWidth, setBgWidth] = useState(window.innerWidth);
   const [bgHeight, setBgHeight] = useState(window.innerHeight);
@@ -110,6 +111,7 @@ const LoginApp: React.FC = () => {
               type="primary"
               size="large"
               htmlType="submit"
+              loading={login}
               style={{ width: '100%' }}
             >
               登录
