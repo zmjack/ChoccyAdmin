@@ -9,7 +9,7 @@ import {
 } from './!framework/AppMenu';
 import { AppRouterConfig } from './config/AppRouterConfig';
 import { ChoccyAdmin } from './!autogen/api';
-import UserController = ChoccyAdmin.Server.Controllers.UserController;
+import UserController = ChoccyAdmin.Server.Core.Controllers.UserController;
 import { TopMenu } from './!framework/TopMenu';
 
 const { Header, Sider, Content } = Layout;

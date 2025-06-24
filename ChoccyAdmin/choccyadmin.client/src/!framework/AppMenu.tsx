@@ -8,7 +8,7 @@ import { ItemType, MenuItemType } from "antd/es/menu/interface";
 import { AppRouterConfig } from '../config/AppRouterConfig';
 import { useEffect, useMemo, useState } from 'react';
 import { ChoccyAdmin } from '../!autogen/api';
-import UserProfile = ChoccyAdmin.Server.Controllers.UserController.UserProfile;
+import UserProfile = ChoccyAdmin.Server.Core.Controllers.UserController.UserProfile;
 
 function parse(profile: UserProfile, items: RouterConfig, router: RouteItem, base?: string): ItemType<MenuItemType> | undefined {
   if (!base) base = '';

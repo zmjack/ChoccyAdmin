@@ -7,7 +7,7 @@ import { AppConfig } from './config/AppConfig';
 import { useLocation } from 'react-router-dom';
 import { FpsCounter } from './!framework/FpsCounter';
 import { ChoccyAdmin } from './!autogen/api';
-import LoginError = ChoccyAdmin.Server.Controllers.AccountController.LoginError;
+import LoginError = ChoccyAdmin.Server.Core.Controllers.AccountController.LoginError;
 
 const LoginApp: React.FC = () => {
   const location = useLocation();

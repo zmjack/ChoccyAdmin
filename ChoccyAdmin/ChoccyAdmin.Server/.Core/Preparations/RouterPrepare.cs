@@ -1,5 +1,4 @@
 ﻿using ChoccyAdmin.Server.Core.Design;
-using ChoccyAdmin.Server.Core.Preparations;
 using Microsoft.AspNetCore.Authorization;
 using NStandard;
 using Prepare;
@@ -7,7 +6,7 @@ using System.Reflection;
 
 namespace ChoccyAdmin.Server.Core.Preparations;
 
-public class RouterPrepare : IDesignTimePrepareFactory
+public partial class RouterPrepare : IDesignTimePrepareFactory
 {
     public class Binding
     {
@@ -86,17 +85,17 @@ public class RouterPrepare : IDesignTimePrepareFactory
 
         var pageControllers = Assembly.GetExecutingAssembly().GetTypesWhichImplements(typeof(IWebPage<>));
         var accesses = new List<Binding>();
-        foreach (var controller in pageControllers)
+        foreach (var pageController in pageControllers)
         {
-            var route = controller.GetCustomAttribute<ReactRouteAttribute>();
-            var authorize = controller.GetCustomAttribute<AuthorizeAttribute>();
+            var route = pageController.GetCustomAttribute<ReactRouteAttribute>();
+            var authorize = pageController.GetCustomAttribute<AuthorizeAttribute>();
             if (route is not null)
             {
                 var template = route.Template;
-                var controllerName = controller.Name.TrimEnd("Controller");
+                var controller = pageController.Name.TrimEnd("Controller").ToLower();
                 var access = new Binding()
                 {
-                    Path = template.Replace("[controller]", controllerName),
+                    Path = template.Replace("[controller]", controller),
                     Access = authorize is not null ? (
                         from r in authorize.Roles?.Split(",") ?? []
                         let name = r.Trim()

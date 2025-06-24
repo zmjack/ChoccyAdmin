@@ -2,7 +2,7 @@ import { ChoccyAdmin } from '../!autogen/api';
 import { Alert, Col, Dropdown, MenuProps, Row } from 'antd';
 import { UserOutlined } from '@ant-design/icons';
 import { useMemo } from 'react';
-import UserProfile = ChoccyAdmin.Server.Controllers.UserController.UserProfile;
+import UserProfile = ChoccyAdmin.Server.Core.Controllers.UserController.UserProfile;
 
 export function TopMenu(props: {
   profile: UserProfile,
