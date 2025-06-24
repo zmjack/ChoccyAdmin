@@ -12,6 +12,23 @@ export namespace Ajax {
   }
 }
 export namespace ChoccyAdmin.Server.Controllers {
+  export class HomeController {
+    async index(): Promise<ChoccyAdmin.Server.Controllers.HomeController.HomeResponse> {
+      return fetch(`/api/Home`, {
+        method: 'GET'
+      }).then(async response => {
+        if (typeof $ts_handle_response !== 'undefined') {
+          return await $ts_handle_response(response) as any;
+        }
+        return await response.json() as ChoccyAdmin.Server.Controllers.HomeController.HomeResponse;
+      }).catch(reason => {
+        if (typeof $ts_handle_error !== 'undefined') {
+          return new Promise((_, reject) => reject($ts_handle_error(reason)));
+        }
+        return new Promise((_, reject) => reject(reason));
+      });
+    }
+  }
   export class JwtController {
     async getToken(model: ChoccyAdmin.Server.Controllers.JwtController.RequestModel): Promise<Ajax.JSend<ChoccyAdmin.Server.Controllers.JwtController.TokenModel>> {
       return fetch(`/open/api/Jwt/GetToken`, {
@@ -50,34 +67,15 @@ export namespace ChoccyAdmin.Server.Controllers {
       });
     }
   }
-}
-export namespace ChoccyAdmin.Server.App.Controllers {
-  export class HomeController {
-    async index(): Promise<ChoccyAdmin.Server.App.Controllers.HomeController.HomeResponse> {
-      return fetch(`/api/Home`, {
-        method: 'GET'
-      }).then(async response => {
-        if (typeof $ts_handle_response !== 'undefined') {
-          return await $ts_handle_response(response) as any;
-        }
-        return await response.json() as ChoccyAdmin.Server.App.Controllers.HomeController.HomeResponse;
-      }).catch(reason => {
-        if (typeof $ts_handle_error !== 'undefined') {
-          return new Promise((_, reject) => reject($ts_handle_error(reason)));
-        }
-        return new Promise((_, reject) => reject(reason));
-      });
-    }
-  }
   export class WeatherAdminController {
-    async get(): Promise<Array<ChoccyAdmin.Server.App.Models.WeatherForecast>> {
+    async get(): Promise<Array<ChoccyAdmin.Server.Models.WeatherForecast>> {
       return fetch(`/api/WeatherAdmin`, {
         method: 'GET'
       }).then(async response => {
         if (typeof $ts_handle_response !== 'undefined') {
           return await $ts_handle_response(response) as any;
         }
-        return await response.json() as Array<ChoccyAdmin.Server.App.Models.WeatherForecast>;
+        return await response.json() as Array<ChoccyAdmin.Server.Models.WeatherForecast>;
       }).catch(reason => {
         if (typeof $ts_handle_error !== 'undefined') {
           return new Promise((_, reject) => reject($ts_handle_error(reason)));
@@ -102,14 +100,14 @@ export namespace ChoccyAdmin.Server.App.Controllers {
     }
   }
   export class WeatherAnyController {
-    async get(): Promise<Array<ChoccyAdmin.Server.App.Models.WeatherForecast>> {
+    async get(): Promise<Array<ChoccyAdmin.Server.Models.WeatherForecast>> {
       return fetch(`/api/WeatherAny`, {
         method: 'GET'
       }).then(async response => {
         if (typeof $ts_handle_response !== 'undefined') {
           return await $ts_handle_response(response) as any;
         }
-        return await response.json() as Array<ChoccyAdmin.Server.App.Models.WeatherForecast>;
+        return await response.json() as Array<ChoccyAdmin.Server.Models.WeatherForecast>;
       }).catch(reason => {
         if (typeof $ts_handle_error !== 'undefined') {
           return new Promise((_, reject) => reject($ts_handle_error(reason)));
@@ -134,14 +132,14 @@ export namespace ChoccyAdmin.Server.App.Controllers {
     }
   }
   export class WeatherUserController {
-    async get(): Promise<Array<ChoccyAdmin.Server.App.Models.WeatherForecast>> {
+    async get(): Promise<Array<ChoccyAdmin.Server.Models.WeatherForecast>> {
       return fetch(`/api/WeatherUser`, {
         method: 'GET'
       }).then(async response => {
         if (typeof $ts_handle_response !== 'undefined') {
           return await $ts_handle_response(response) as any;
         }
-        return await response.json() as Array<ChoccyAdmin.Server.App.Models.WeatherForecast>;
+        return await response.json() as Array<ChoccyAdmin.Server.Models.WeatherForecast>;
       }).catch(reason => {
         if (typeof $ts_handle_error !== 'undefined') {
           return new Promise((_, reject) => reject($ts_handle_error(reason)));
@@ -166,7 +164,7 @@ export namespace ChoccyAdmin.Server.App.Controllers {
     }
   }
 }
-export namespace ChoccyAdmin.Server.App.Models {
+export namespace ChoccyAdmin.Server.Models {
   export interface WeatherForecast {
     date: Date;
     temperatureC: number;
@@ -178,6 +176,11 @@ export namespace ChoccyAdmin.Server.Controllers.AccountController {
   export enum LoginError {
     Unknown = 0,
     Fail = 1
+  }
+}
+export namespace ChoccyAdmin.Server.Controllers.HomeController {
+  export interface HomeResponse {
+    name?: string;
   }
 }
 export namespace ChoccyAdmin.Server.Controllers.JwtController {
@@ -195,10 +198,5 @@ export namespace ChoccyAdmin.Server.Controllers.UserController {
   export interface UserProfile {
     userName: string;
     roles: Array<string | undefined> | undefined;
-  }
-}
-export namespace ChoccyAdmin.Server.App.Controllers.HomeController {
-  export interface HomeResponse {
-    name?: string;
   }
 }

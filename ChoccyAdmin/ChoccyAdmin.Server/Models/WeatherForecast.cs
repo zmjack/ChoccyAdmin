@@ -1,4 +1,4 @@
-namespace ChoccyAdmin.Server.App.Models;
+namespace ChoccyAdmin.Server.Models;
 
 public class WeatherForecast
 {

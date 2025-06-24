@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ChoccyAdmin } from '../!autogen/api';
+import { ChoccyAdmin } from '../../!autogen/api';
 
-let api = new ChoccyAdmin.Server.App.Controllers.WeatherAnyController();
+let api = new ChoccyAdmin.Server.Controllers.WeatherAnyController();
 
 function WeatherAnyPanel() {
-  const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.App.Models.WeatherForecast[] | undefined>();
+  const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.Models.WeatherForecast[] | undefined>();
 
   useEffect(() => {
     api.get().then(response => setForecasts(response));

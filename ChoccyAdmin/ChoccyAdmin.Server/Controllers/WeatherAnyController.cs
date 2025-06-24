@@ -1,17 +1,15 @@
-using ChoccyAdmin.Server.App.Models;
 using ChoccyAdmin.Server.Design;
-using Microsoft.AspNetCore.Authorization;
+using ChoccyAdmin.Server.Models;
 using Microsoft.AspNetCore.Mvc;
 using TypeSharp;
 
-namespace ChoccyAdmin.Server.App.Controllers;
+namespace ChoccyAdmin.Server.Controllers;
 
 [ApiController]
 [TypeScriptGenerator]
-[Authorize(Roles = "Admin")]
-[ReactRoute("/weather/admin")]
+[ReactRoute("/weather/any")]
 [Route("api/[controller]")]
-public class WeatherAdminController : ControllerBase, IWebPage<string>
+public class WeatherAnyController : ControllerBase, IWebPage<string>
 {
     private static readonly string[] Summaries = new[]
     {
@@ -20,7 +18,7 @@ public class WeatherAdminController : ControllerBase, IWebPage<string>
 
     private readonly ILogger<WeatherAdminController> _logger;
 
-    public WeatherAdminController(ILogger<WeatherAdminController> logger)
+    public WeatherAnyController(ILogger<WeatherAdminController> logger)
     {
         _logger = logger;
     }

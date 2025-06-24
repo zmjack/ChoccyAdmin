@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TypeSharp;
 
-namespace ChoccyAdmin.Server.App.Controllers;
+namespace ChoccyAdmin.Server.Controllers;
 
 [Authorize]
 [ApiController]
