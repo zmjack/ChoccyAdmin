@@ -1,4 +1,4 @@
-using ChoccyAdmin.Server.Design;
+using ChoccyAdmin.Server.Core.Design;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TypeSharp;

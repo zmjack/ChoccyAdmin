@@ -6,7 +6,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using TypeSharp;
 
-namespace ChoccyAdmin.Server.Controllers;
+namespace ChoccyAdmin.Server.Core.Controllers;
 
 /// <summary>
 /// JWT 授权控制器

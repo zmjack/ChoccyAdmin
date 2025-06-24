@@ -1,9 +1,9 @@
 ﻿using System.Diagnostics;
 
-namespace ChoccyAdmin.Server.Preparations;
+namespace ChoccyAdmin.Server.Core.Preparations;
 
 [DebuggerDisplay("{IndentValue} = {Value} * {Space}")]
-public struct Indent
+internal struct Indent
 {
     public int Space
     {

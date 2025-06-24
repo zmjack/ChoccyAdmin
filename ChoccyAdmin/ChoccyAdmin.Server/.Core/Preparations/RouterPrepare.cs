@@ -1,10 +1,11 @@
-﻿using ChoccyAdmin.Server.Design;
+﻿using ChoccyAdmin.Server.Core.Design;
+using ChoccyAdmin.Server.Core.Preparations;
 using Microsoft.AspNetCore.Authorization;
 using NStandard;
 using Prepare;
 using System.Reflection;
 
-namespace ChoccyAdmin.Server.Preparations;
+namespace ChoccyAdmin.Server.Core.Preparations;
 
 public class RouterPrepare : IDesignTimePrepareFactory
 {
@@ -81,7 +82,7 @@ public class RouterPrepare : IDesignTimePrepareFactory
 
     public void Prepare(PrepareProject project, string[] args)
     {
-        var sourcePath = Path.Combine(project.ProjectRoot, "..", "choccyadmin.client", "src", "!autogen", "Router.tsx");
+        var sourcePath = PrepareConfig.GetRouterPrepareSoucePath(project);
 
         var pageControllers = Assembly.GetExecutingAssembly().GetTypesWhichImplements(typeof(IWebPage<>));
         var accesses = new List<Binding>();

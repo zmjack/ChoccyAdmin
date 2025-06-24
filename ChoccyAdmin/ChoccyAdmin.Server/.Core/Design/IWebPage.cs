@@ -1,4 +1,4 @@
-﻿namespace ChoccyAdmin.Server.Design;
+﻿namespace ChoccyAdmin.Server.Core.Design;
 
 public interface IWebPage<T>
 {

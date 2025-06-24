@@ -2,13 +2,13 @@
 using TypeSharp;
 using TypeSharp.Resolvers;
 
-namespace ChoccyAdmin.Server.Preparations;
+namespace ChoccyAdmin.Server.Core.Preparations;
 
 public class TypeSharpPrepare : IDesignTimePrepareFactory
 {
     public void Prepare(PrepareProject project, string[] args)
     {
-        var sourcePath = Path.Combine(project.ProjectRoot, "..", "choccyadmin.client", "src", "!autogen", "api.ts");
+        var sourcePath = PrepareConfig.GetTypeSharpPrepareSoucePath(project);
         var parser = new TypeScriptGenerator(new()
         {
             CamelCase = true,
@@ -23,10 +23,6 @@ public class TypeSharpPrepare : IDesignTimePrepareFactory
                     DefaultRoute = "[controller]/[action]",
                 },
             ],
-            //HeaderCode =
-            //    """
-            //    import { $ts_handle_response, $ts_handle_error } from './ots.api.deps'
-            //    """,
         })
         {
         };

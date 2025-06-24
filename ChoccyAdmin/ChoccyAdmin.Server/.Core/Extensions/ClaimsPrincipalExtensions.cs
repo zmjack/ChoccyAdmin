@@ -1,6 +1,6 @@
 ﻿using System.Security.Claims;
 
-namespace ChoccyAdmin.Server.Extensions;
+namespace ChoccyAdmin.Server.Core.Extensions;
 
 public static class ClaimsPrincipalExtensions
 {
