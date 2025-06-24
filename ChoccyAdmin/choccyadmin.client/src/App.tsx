@@ -1,6 +1,6 @@
 import { Layout } from 'antd';
 import React, { useEffect, useState } from 'react';
-import LogoSVG from './assets/react.svg';
+import LogoSVG from './assets/vite.svg';
 import { AppConfig } from './config/AppConfig';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -36,12 +36,14 @@ const App: React.FC = () => {
       profile ? (
         <Layout>
           <Sider className="sidebar" theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
-            <NavLink to="/">
-              <div className="logo user-select-none">
-                <img src={LogoSVG} alt={AppConfig.appName} />
-                <span className="app-name">{AppConfig.appName}</span>
-              </div>
-            </NavLink>
+            <div className="logo-area">
+              <NavLink to="/">
+                <div className="logo user-select-none">
+                  <img src={LogoSVG} alt={AppConfig.appName} height={32} />
+                  <span className="app-name" style={{ color: 'rgb(50 101 173)' }}>{AppConfig.appName}</span>
+                </div>
+              </NavLink>
+            </div>
 
             <AppMenu
               className="sidebar user-select-none"
