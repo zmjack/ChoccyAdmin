@@ -7,7 +7,7 @@ Powerful **full-stack web framework**.
 It uses a **front-end and back-end separation architecture**.
 
 - **Back-end** use **.NET**
-- **Frontend** use **Vite + React**
+- **Frontend** use **React + TypeScript + Vite**
 
 It is worth pointing out that this framework can analyze the backend code structure and generate corresponding frontend calling code.
 
@@ -65,7 +65,7 @@ For example, there is a C# code:
 // C# code
 public class Result<T>
 {
-	public T Model { get; set; }
+    public T Model { get; set; }
 }
 ```
 
@@ -82,6 +82,17 @@ interface ResultNumber {
     model?: number;
 }
 ```
+
+This will prevent us from using the generic pattern to create functions.
+
+```typescript
+// We could have written code like this
+function print<T>(result: Result<T>) { }
+// However, we had to write code like this
+function print<T>(result: ResultString | ResultNumber) { }
+```
+
+Imp
 
 It would be better if the generic definition could be generated just like this:
 
@@ -100,12 +111,11 @@ Such as the **inheritance** chains, or some fields are **required**?
 // C# code
 public interface IResult<T>
 {
-	T Model { get; set; }
+    T Model { get; set; }
 }
-
 public class Result<T> : IResult<T>
 {
-	public required T Model { get; set; }
+    public required T Model { get; set; }
 }
 ```
 
@@ -122,6 +132,6 @@ interface Result<T> extends IResult<T> {
 
 **OpenAPI** doesn’t seem to make this all good, it’s just a general standard.
 
-We wanted to improve it, so we had to create a new library that worked entirely with .NET.
+If we want to improve it, we have to create a new library that is fully compatible with **.NET**.
 
-And we now have **TypeSharp** to make this possible.
+So, now we have **TypeSharp** to make this possible.
