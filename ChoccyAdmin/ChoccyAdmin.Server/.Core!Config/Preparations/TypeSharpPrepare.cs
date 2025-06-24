@@ -8,7 +8,7 @@ public class TypeSharpPrepare : IDesignTimePrepareFactory
 {
     public void Prepare(PrepareProject project, string[] args)
     {
-        var sourcePath = PrepareConfig.GetTypeSharpPrepareSoucePath(project);
+        var sourcePath = PrepareConfig.GetSourcePath(project, PrepareConfig.Type.TypeSharp);
         var parser = new TypeScriptGenerator(new()
         {
             CamelCase = true,

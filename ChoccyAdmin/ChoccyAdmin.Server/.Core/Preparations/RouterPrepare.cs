@@ -81,8 +81,7 @@ public partial class RouterPrepare : IDesignTimePrepareFactory
 
     public void Prepare(PrepareProject project, string[] args)
     {
-        var sourcePath = PrepareConfig.GetRouterPrepareSoucePath(project);
-
+        var sourcePath = PrepareConfig.GetSourcePath(project, PrepareConfig.Type.Router);
         var pageControllers = Assembly.GetExecutingAssembly().GetTypesWhichImplements(typeof(IWebPage<>));
         var accesses = new List<Binding>();
         foreach (var pageController in pageControllers)

@@ -54,7 +54,7 @@ const LoginApp: React.FC = () => {
     <div className="login-background-light" style={{ left: -300 }}></div>
 
     <div className="form-login-main">
-      <div className="login-logo">
+      <div className="login-logo user-select-none">
         {AppConfig.loginLogo}
       </div>
 

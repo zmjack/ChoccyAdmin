@@ -4,12 +4,25 @@ namespace ChoccyAdmin.Server.Core;
 
 internal static class PrepareConfig
 {
-    internal static string GetRouterPrepareSoucePath(PrepareProject project)
+    internal const string ClientProjectName = "choccyadmin.client";
+
+    internal enum Type
     {
-        return Path.Combine(project.ProjectRoot, "..", "choccyadmin.client", "src", "!autogen", "Router.tsx");
+        None,
+        Server,
+        Router,
+        TypeSharp,
     }
-    internal static string GetTypeSharpPrepareSoucePath(PrepareProject project)
+
+    internal static string GetSourcePath(PrepareProject project, Type type)
     {
-        return Path.Combine(project.ProjectRoot, "..", "choccyadmin.client", "src", "!autogen", "api.ts");
+        var basePath = Path.Combine(project.ProjectRoot, "..", ClientProjectName, "src", "!autogen");
+        return type switch
+        {
+            Type.Server => Path.Combine(basePath, "AppServer.ts"),
+            Type.Router => Path.Combine(basePath, "Router.tsx"),
+            Type.TypeSharp => Path.Combine(basePath, "api.ts"),
+            _ => throw new NotImplementedException(),
+        };
     }
 }

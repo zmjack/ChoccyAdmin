@@ -23,6 +23,7 @@
     <Compile Include=".Core\Extensions\ClaimsPrincipalExtensions.cs" />
     <Compile Include=".Core\Preparations\RouterPrepare.Indent.cs" />
     <Compile Include=".Core\Preparations\RouterPrepare.cs" />
+    <Compile Include=".Core\Preparations\AppServerPrepare.cs" />
   </ItemGroup>
 
   <ItemGroup>
