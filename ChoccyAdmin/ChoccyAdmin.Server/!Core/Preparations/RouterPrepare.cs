@@ -1,10 +1,11 @@
-﻿using ChoccyAdmin.Server.Core.Design;
+﻿using ChoccyAdmin.Server.Design;
 using Microsoft.AspNetCore.Authorization;
 using NStandard;
 using Prepare;
 using System.Reflection;
+using TypeSharp;
 
-namespace ChoccyAdmin.Server.Core.Preparations;
+namespace ChoccyAdmin.Server.Preparations;
 
 public partial class RouterPrepare : IDesignTimePrepareFactory
 {

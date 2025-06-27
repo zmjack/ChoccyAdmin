@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace ChoccyAdmin.Server.Core.Design;
+namespace ChoccyAdmin.Server.Design;
 
 public static class PasswordHasher
 {

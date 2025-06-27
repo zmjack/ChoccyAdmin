@@ -6,5 +6,5 @@ type AppServer = {
 export const AppServer: AppServer =
 {
   version: '1.0.0',
-  build: '25.6.24.20',
+  build: '25.6.27.13',
 };

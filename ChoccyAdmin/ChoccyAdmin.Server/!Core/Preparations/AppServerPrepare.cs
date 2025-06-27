@@ -1,7 +1,7 @@
 ﻿using Prepare;
 using System.Reflection;
 
-namespace ChoccyAdmin.Server.Core.Preparations;
+namespace ChoccyAdmin.Server.Preparations;
 
 public partial class AppServerPrepare : IDesignTimePrepareFactory
 {

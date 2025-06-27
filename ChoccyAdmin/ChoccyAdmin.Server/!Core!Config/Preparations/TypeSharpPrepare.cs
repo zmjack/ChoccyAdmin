@@ -2,7 +2,7 @@
 using TypeSharp;
 using TypeSharp.Resolvers;
 
-namespace ChoccyAdmin.Server.Core.Preparations;
+namespace ChoccyAdmin.Server.Preparations;
 
 public class TypeSharpPrepare : IDesignTimePrepareFactory
 {

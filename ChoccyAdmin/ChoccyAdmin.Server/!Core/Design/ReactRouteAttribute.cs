@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace ChoccyAdmin.Server.Core.Design;
+namespace ChoccyAdmin.Server.Design;
 
 public class ReactRouteAttribute : Attribute
 {

@@ -29,6 +29,44 @@ export namespace ChoccyAdmin.Server.Controllers {
       });
     }
   }
+  export class JwtController {
+    async getToken(model: ChoccyAdmin.Server.Controllers.JwtController.RequestModel): Promise<Ajax.JSend<ChoccyAdmin.Server.Controllers.JwtController.TokenModel>> {
+      return fetch(`/open/api/Jwt/GetToken`, {
+        method: 'POST',
+        headers: new Headers({
+          'Content-Type': 'application/json'
+        }),
+        body: JSON.stringify(model)
+      }).then(async response => {
+        if (typeof $ts_handle_response !== 'undefined') {
+          return await $ts_handle_response(response) as any;
+        }
+        return await response.json() as Ajax.JSend<ChoccyAdmin.Server.Controllers.JwtController.TokenModel>;
+      }).catch(reason => {
+        if (typeof $ts_handle_error !== 'undefined') {
+          return new Promise((_, reject) => reject($ts_handle_error(reason)));
+        }
+        return new Promise((_, reject) => reject(reason));
+      });
+    }
+  }
+  export class UserController {
+    async profile(): Promise<ChoccyAdmin.Server.Controllers.UserController.UserProfile> {
+      return fetch(`/User/Profile`, {
+        method: 'GET'
+      }).then(async response => {
+        if (typeof $ts_handle_response !== 'undefined') {
+          return await $ts_handle_response(response) as any;
+        }
+        return await response.json() as ChoccyAdmin.Server.Controllers.UserController.UserProfile;
+      }).catch(reason => {
+        if (typeof $ts_handle_error !== 'undefined') {
+          return new Promise((_, reject) => reject($ts_handle_error(reason)));
+        }
+        return new Promise((_, reject) => reject(reason));
+      });
+    }
+  }
   export class WeatherAdminController {
     async get(): Promise<Array<ChoccyAdmin.Server.Models.WeatherForecast>> {
       return fetch(`/api/WeatherAdmin`, {
@@ -134,58 +172,18 @@ export namespace ChoccyAdmin.Server.Models {
     summary?: string;
   }
 }
-export namespace ChoccyAdmin.Server.Controllers.HomeController {
-  export interface HomeResponse {
-    name?: string;
-  }
-}
-export namespace ChoccyAdmin.Server.Core.Controllers {
-  export class JwtController {
-    async getToken(model: ChoccyAdmin.Server.Core.Controllers.JwtController.RequestModel): Promise<Ajax.JSend<ChoccyAdmin.Server.Core.Controllers.JwtController.TokenModel>> {
-      return fetch(`/open/api/Jwt/GetToken`, {
-        method: 'POST',
-        headers: new Headers({
-          'Content-Type': 'application/json'
-        }),
-        body: JSON.stringify(model)
-      }).then(async response => {
-        if (typeof $ts_handle_response !== 'undefined') {
-          return await $ts_handle_response(response) as any;
-        }
-        return await response.json() as Ajax.JSend<ChoccyAdmin.Server.Core.Controllers.JwtController.TokenModel>;
-      }).catch(reason => {
-        if (typeof $ts_handle_error !== 'undefined') {
-          return new Promise((_, reject) => reject($ts_handle_error(reason)));
-        }
-        return new Promise((_, reject) => reject(reason));
-      });
-    }
-  }
-  export class UserController {
-    async profile(): Promise<ChoccyAdmin.Server.Core.Controllers.UserController.UserProfile> {
-      return fetch(`/User/Profile`, {
-        method: 'GET'
-      }).then(async response => {
-        if (typeof $ts_handle_response !== 'undefined') {
-          return await $ts_handle_response(response) as any;
-        }
-        return await response.json() as ChoccyAdmin.Server.Core.Controllers.UserController.UserProfile;
-      }).catch(reason => {
-        if (typeof $ts_handle_error !== 'undefined') {
-          return new Promise((_, reject) => reject($ts_handle_error(reason)));
-        }
-        return new Promise((_, reject) => reject(reason));
-      });
-    }
-  }
-}
-export namespace ChoccyAdmin.Server.Core.Controllers.AccountController {
+export namespace ChoccyAdmin.Server.Controllers.AccountController {
   export enum LoginError {
     Unknown = 0,
     Fail = 1
   }
 }
-export namespace ChoccyAdmin.Server.Core.Controllers.JwtController {
+export namespace ChoccyAdmin.Server.Controllers.HomeController {
+  export interface HomeResponse {
+    name?: string;
+  }
+}
+export namespace ChoccyAdmin.Server.Controllers.JwtController {
   export interface RequestModel {
     userName?: string;
     password?: string;
@@ -196,7 +194,7 @@ export namespace ChoccyAdmin.Server.Core.Controllers.JwtController {
     expires: Date;
   }
 }
-export namespace ChoccyAdmin.Server.Core.Controllers.UserController {
+export namespace ChoccyAdmin.Server.Controllers.UserController {
   export interface UserProfile {
     userName: string;
     roles: Array<string | undefined> | undefined;

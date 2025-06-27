@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-
-const fps = 60;
+import { FrameRender } from './FrameRender';
 
 class Star {
   private orbitRadius: number;
@@ -31,7 +30,7 @@ class Star {
     return diameter / 2;
   }
 
-  constructor(public width: number, public height: number, public maxStars: number) {
+  constructor(fps: number, width: number, height: number, maxStars: number) {
     const random = this.random;
     const maxOrbit = this.maxOrbit;
 
@@ -63,15 +62,16 @@ class Star {
 }
 
 export function StarrySky(props: {
-  stars: number,
   width: number,
   height: number,
   hue: number
+  stars: number,
+  fps?: number,
 }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const _stars = useRef<Star[]>([]);
   const hue = useRef<number>(props.hue);
-  const load = useRef(false);
+  const fps = useMemo(() => props.fps ? props.fps : 60, [props.fps]);
 
   useEffect(() => {
     hue.current = props.hue;
@@ -81,7 +81,7 @@ export function StarrySky(props: {
     _stars.current = [];
     if (!canvas) return;
     for (let i = 0; i < props.stars; i++) {
-      _stars.current.push(new Star(props.width, props.height, props.stars));
+      _stars.current.push(new Star(fps, props.width, props.height, props.stars));
     }
   }, [canvas, props.width, props.height, props.stars]);
 
@@ -103,41 +103,26 @@ export function StarrySky(props: {
     return canvas;
   }, [props.hue]);
 
-  useEffect(() => {
-    if (load.current) return;
-
-    const frame_interval = (1000 / fps);
-    let lastFrame = 0;
-
-    const update = () => {
-      if (!canvas) return;
-
-      const time = new Date().valueOf();
-      if (time - lastFrame < frame_interval) {
-        requestAnimationFrame(update);
-        return;
-      }
-      lastFrame = time;
-
-      const ctx = canvas.current?.getContext('2d')!;
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.globalAlpha = 0.8;
-      ctx.fillStyle = 'hsla(' + hue.current + ', 64%, 6%, 1)';
-      ctx.fillRect(0, 0, canvas.current!.width, canvas.current!.height)
-      ctx.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < _stars.current.length; i++) {
-        _stars.current[i].frame(ctx, starCanvas);
-      };
-      window.requestAnimationFrame(update);
+  const update = () => {
+    if (!canvas.current) return;
+    const ctx = canvas.current?.getContext('2d')!;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.8;
+    ctx.fillStyle = 'hsla(' + hue.current + ', 64%, 6%, 1)';
+    ctx.fillRect(0, 0, canvas.current!.width, canvas.current!.height)
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < _stars.current.length; i++) {
+      _stars.current[i].frame(ctx, starCanvas);
     };
-    update();
-    load.current = true;
-  }, [canvas]);
+  };
 
-  return <canvas
-    ref={canvas}
-    width={props.width}
-    height={props.height}
-  >
-  </canvas>;
+  return (<>
+    <FrameRender fps={fps} update={update} />
+    <canvas
+      ref={canvas}
+      width={props.width}
+      height={props.height}
+    >
+    </canvas>
+  </>);
 }

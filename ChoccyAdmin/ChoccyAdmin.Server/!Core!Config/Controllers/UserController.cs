@@ -1,9 +1,9 @@
-﻿using ChoccyAdmin.Server.Core.Extensions;
+﻿using ChoccyAdmin.Server.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using TypeSharp;
 
-namespace ChoccyAdmin.Server.Core.Controllers;
+namespace ChoccyAdmin.Server.Controllers;
 
 [Authorize]
 [ApiController]

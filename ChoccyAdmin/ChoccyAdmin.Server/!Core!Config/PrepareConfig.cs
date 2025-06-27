@@ -1,6 +1,6 @@
 ﻿using Prepare;
 
-namespace ChoccyAdmin.Server.Core;
+namespace ChoccyAdmin.Server;
 
 internal static class PrepareConfig
 {

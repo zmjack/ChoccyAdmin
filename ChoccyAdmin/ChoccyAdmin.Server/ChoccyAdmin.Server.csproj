@@ -11,22 +11,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Include=".Core!Config\Controllers\AccountController.cs" />
-    <Compile Include=".Core!Config\Controllers\JwtController.cs" />
-    <Compile Include=".Core!Config\Controllers\UserController.cs" />
-    <Compile Include=".Core!Config\Preparations\TypeSharpPrepare.cs" />
-    <Compile Include=".Core!Config\PrepareConfig.cs" />
-    <Compile Include=".Core\Design\IWebPage.cs" />
-    <Compile Include=".Core\Design\PasswordHasher.cs" />
-    <Compile Include=".Core\Design\ReactRouteAttribute.cs" />
-    <Compile Include=".Core\Extensions\ClaimsIdentityExtensions.cs" />
-    <Compile Include=".Core\Extensions\ClaimsPrincipalExtensions.cs" />
-    <Compile Include=".Core\Preparations\RouterPrepare.Indent.cs" />
-    <Compile Include=".Core\Preparations\RouterPrepare.cs" />
-    <Compile Include=".Core\Preparations\AppServerPrepare.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\choccyadmin.client\choccyadmin.client.esproj">
       <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
     </ProjectReference>
