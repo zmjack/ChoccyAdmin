@@ -8,6 +8,7 @@ public partial class AppServerPrepare : IDesignTimePrepareFactory
     public void Prepare(PrepareProject project, string[] args)
     {
         var sourcePath = PrepareConfig.GetSourcePath(project, PrepareConfig.Type.Server);
+        var tag = PrepareConfig.GetTag(project);
         var now = DateTime.Now;
         var build = now.ToString($"yy.M.d.H");
         var version = Assembly.GetExecutingAssembly().GetName().Version!;
@@ -18,12 +19,14 @@ public partial class AppServerPrepare : IDesignTimePrepareFactory
         type AppServer = {"{"}
           version: string,
           build: string,
+          tag: string
         {"}"}
 
         export const AppServer: AppServer =
         {"{"}
           version: '{ver}',
           build: '{build}',
+          tag: '{tag}'
         {"}"};
         """;
 

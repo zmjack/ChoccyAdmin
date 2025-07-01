@@ -44,6 +44,14 @@ html, body {
     white-space: nowrap;
 }
 
+.app-tag {
+    margin-left: 10px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+    color: yellow;
+}
+
 .ant-layout-sider-collapsed .logo img {
     margin-right: 0;
 }
@@ -110,7 +118,6 @@ html, body {
     .sidebar::-webkit-scrollbar-thumb {
         border-radius: 10px;
         background-color: #d3d3d3;
-        /*background-image: -webkit-linear-gradient(45deg,hsla(0,0%,100%,.2) 25%,transparent 0,transparent 50%,hsla(0,0%,100%,.2) 0,hsla(0,0%,100%,.2) 75%,transparent 0,transparent);*/
     }
 
     .sidebar::-webkit-scrollbar-track {
@@ -168,6 +175,16 @@ html, body {
     font-weight: bold;
     font-size: 20px;
     text-align: center;
+}
+
+.login-tag {
+    margin-left: 10px;
+    border-radius: 6px;
+    padding: 0 10px 0 20px;
+    background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+    color: yellow;
+    right: 0;
+    position: absolute;
 }
 
 .login-err-text {

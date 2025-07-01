@@ -9,8 +9,9 @@ import {
 } from './!framework/AppMenu';
 import { AppRouterConfig } from './config/AppRouterConfig';
 import { ChoccyAdmin } from './!autogen/api';
-import UserController = ChoccyAdmin.Server.Core.Controllers.UserController;
+import UserController = ChoccyAdmin.Server.Controllers.UserController;
 import { TopMenu } from './!framework/TopMenu';
+import { AppServer } from './!autogen/AppServer';
 
 const { Header, Sider, Content } = Layout;
 
@@ -40,7 +41,16 @@ const App: React.FC = () => {
               <NavLink to="/">
                 <div className="logo user-select-none">
                   <img src={LogoSVG} alt={AppConfig.appName} height={32} />
-                  <span className="app-name" style={{ color: 'rgb(50 101 173)' }}>{AppConfig.appName}</span>
+                  <span className="app-name" style={{ color: 'rgb(50 101 173)' }}>
+                    {AppConfig.appName}
+                    {
+                      AppServer.tag ? (
+                        <span className="app-tag">
+                          {AppServer.tag}
+                        </span>
+                      ) : undefined
+                    }
+                  </span>
                 </div>
               </NavLink>
             </div>

@@ -7,7 +7,8 @@ import { AppConfig } from './config/AppConfig';
 import { useLocation } from 'react-router-dom';
 import { FpsCounter } from './!framework/FpsCounter';
 import { ChoccyAdmin } from './!autogen/api';
-import LoginError = ChoccyAdmin.Server.Core.Controllers.AccountController.LoginError;
+import LoginError = ChoccyAdmin.Server.Controllers.AccountController.LoginError;
+import { AppServer } from './!autogen/AppServer';
 
 const LoginApp: React.FC = () => {
   const location = useLocation();
@@ -74,6 +75,13 @@ const LoginApp: React.FC = () => {
           <Form.Item>
             <div className="login-text user-select-none">
               {AppConfig.appName}
+              {
+                AppServer.tag ? (
+                  <span className="login-tag">
+                    {AppServer.tag}
+                  </span>
+                ) : undefined
+              }
             </div>
             <div className="login-err-text">
               {err == LoginError.Fail.toString() ? <span style={{ color: 'red' }}>登录失败</span> : ''}
@@ -124,9 +132,7 @@ const LoginApp: React.FC = () => {
         AppConfig.version ? (
           <Card size="small" className="login-card">
             <div className="login-version user-select-none">
-              {
-                AppConfig.version
-              }
+              {AppConfig.version}
             </div>
           </Card>
         ) : undefined

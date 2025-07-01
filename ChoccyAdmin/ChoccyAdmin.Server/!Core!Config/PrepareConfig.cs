@@ -14,6 +14,15 @@ internal static class PrepareConfig
         TypeSharp,
     }
 
+    internal static string GetTag(PrepareProject project)
+    {
+#if DEBUG
+        return "DEV";
+#else
+        return "";
+#endif
+    }
+
     internal static string GetSourcePath(PrepareProject project, Type type)
     {
         var basePath = Path.Combine(project.ProjectRoot, "..", ClientProjectName, "src", "!autogen");
