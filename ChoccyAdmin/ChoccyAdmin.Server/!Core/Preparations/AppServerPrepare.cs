@@ -10,7 +10,7 @@ public partial class AppServerPrepare : IDesignTimePrepareFactory
         var sourcePath = PrepareConfig.GetSourcePath(project, PrepareConfig.Type.Server);
         var tag = PrepareConfig.GetTag(project);
         var now = DateTime.Now;
-        var build = now.ToString($"yy.M.d.H");
+        var build = now.ToString($"yy.M.d.HHmm");
         var version = Assembly.GetExecutingAssembly().GetName().Version!;
         var ver = version.Revision == 0
             ? $"{version.Major}.{version.Minor}.{version.Build}"
