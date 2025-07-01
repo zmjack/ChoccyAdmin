@@ -12,7 +12,7 @@ type AppConfig = {
 export const AppConfig: AppConfig =
 {
   debug: true,
-  appName: "Choccy",
+  appName: 'Choccy',
   loginLogo: <img src={LogoSrc} height={60} alt="" />,
   version: `Powered by ChoccyAdmin v${AppServer.version}`,
 };
