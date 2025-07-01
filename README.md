@@ -6,7 +6,7 @@ Powerful **full-stack web framework**.
 
 It uses a **front-end and back-end separation architecture**.
 
-- **Back-end** use **.NET**
+- **Backend** use **.NET**
 - **Frontend** use **React + TypeScript + Vite**
 
 It is worth pointing out that this framework can analyze the backend code structure and generate corresponding frontend calling code.
@@ -91,8 +91,6 @@ function print<T>(result: Result<T>) { }
 // However, we had to write code like this
 function print<T>(result: ResultString | ResultNumber) { }
 ```
-
-Imp
 
 It would be better if the generic definition could be generated just like this:
 
