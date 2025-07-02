@@ -45,11 +45,15 @@ html, body {
 }
 
 .app-tag {
-    margin-left: 10px;
-    padding: 6px 10px;
-    border-radius: 6px;
+    position: fixed;
+    left: 50%;
+    width: 40%;
+    transform: translate(-50%, 0);
+    border-radius: 4px;
     background-image: linear-gradient(to right, #868f96 0%, #596164 100%);
+    text-align: center;
     color: yellow;
+    z-index: 9999;
 }
 
 .ant-layout-sider-collapsed .logo img {

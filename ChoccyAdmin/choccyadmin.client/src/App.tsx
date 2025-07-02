@@ -36,6 +36,13 @@ const App: React.FC = () => {
     {
       profile ? (
         <Layout>
+          {
+            AppServer.tag ? (
+              <span className="app-tag">
+                <b style={{ color: 'orange' }}>{AppServer.tag}</b> Assembly {AppServer.version} build {AppServer.build}
+              </span>
+            ) : undefined
+          }
           <Sider className="sidebar" theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
             <div className="logo-area">
               <NavLink to="/">
@@ -43,13 +50,6 @@ const App: React.FC = () => {
                   <img src={LogoSVG} alt={AppConfig.appName} height={32} />
                   <span className="app-name" style={{ color: 'rgb(50 101 173)' }}>
                     {AppConfig.appName}
-                    {
-                      AppServer.tag ? (
-                        <span className="app-tag">
-                          {AppServer.tag}
-                        </span>
-                      ) : undefined
-                    }
                   </span>
                 </div>
               </NavLink>
