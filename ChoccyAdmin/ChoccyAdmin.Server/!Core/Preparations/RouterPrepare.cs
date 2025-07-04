@@ -150,7 +150,8 @@ import NotFound from '../pages/NotFound';
 export type RouteElement = {{
   label: string,
   icon?: ReactNode,
-  element?: ReactNode
+  element?: ReactNode,
+  hide?: boolean
 }}
 export type RouterConfig = {{{(from r in AllReactRouteObjects(root) select $"\r\n  '{r.FullPath}': RouteElement").Join(",")}
 }};

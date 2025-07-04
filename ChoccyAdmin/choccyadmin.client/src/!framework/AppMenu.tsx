@@ -8,7 +8,7 @@ import { ItemType, MenuItemType } from "antd/es/menu/interface";
 import { AppRouterConfig } from '../config/AppRouterConfig';
 import { useEffect, useMemo, useState } from 'react';
 import { ChoccyAdmin } from '../!autogen/api';
-import UserProfile = ChoccyAdmin.Server.Core.Controllers.UserController.UserProfile;
+import UserProfile = ChoccyAdmin.Server.Controllers.UserController.UserProfile;
 
 function parse(profile: UserProfile, items: RouterConfig, router: RouteItem, base?: string): ItemType<MenuItemType> | undefined {
   if (!base) base = '';
@@ -22,6 +22,8 @@ function parse(profile: UserProfile, items: RouterConfig, router: RouteItem, bas
   }
 
   const item = (items as any)[key] as RouteElement;
+  if (item.hide) return undefined;
+
   if (router.access && router.access != '') {
     const allows = router.access.split(',');
     if (!allows.some(allow => profile.roles?.some(r => r == allow))) {
