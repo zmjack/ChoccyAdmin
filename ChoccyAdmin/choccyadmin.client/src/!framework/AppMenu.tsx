@@ -87,6 +87,7 @@ export function AppMenu(props: {
   return <>
     <Menu
       className={props.className}
+      style={{ paddingBottom: 48 }}
       theme="light"
       mode="inline"
       openKeys={openKeys}

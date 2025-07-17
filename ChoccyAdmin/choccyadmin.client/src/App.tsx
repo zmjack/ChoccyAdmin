@@ -43,7 +43,7 @@ const App: React.FC = () => {
               </span>
             ) : undefined
           }
-          <Sider className="sidebar" theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
+          <Sider className="sidebar main-sidebar" theme="light" collapsible collapsed={collapsed} onCollapse={value => setCollapsed(value)}>
             <div className="logo-area">
               <NavLink to="/">
                 <div className="logo user-select-none">

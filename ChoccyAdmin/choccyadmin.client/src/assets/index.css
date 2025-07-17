@@ -57,6 +57,24 @@ html, body {
     opacity: 0.85;
 }
 
+.main-sidebar .ant-layout-sider-trigger {
+    background-color: transparent !important;
+}
+
+    .main-sidebar .ant-layout-sider-trigger .anticon {
+        display: block;
+        line-height: 48px;
+        background-color: white;
+    }
+
+    .main-sidebar .ant-layout-sider-trigger .anticon-left {
+        width: 194px;
+    }
+
+    .main-sidebar .ant-layout-sider-trigger .anticon-right {
+        width: 74px;
+    }
+
 .ant-layout-sider-collapsed .logo img {
     margin-right: 0;
 }
