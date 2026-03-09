@@ -8,11 +8,12 @@ namespace ChoccyAdmin.Server.Controllers;
 [Authorize]
 [ApiController]
 [ReactRoute("/")]
-[Route("api/[controller]")]
+[Route("api/[controller]/[action]")]
 [TypeScriptGenerator]
 public class HomeController : ControllerBase, IWebPage<HomeController.HomeResponse>
 {
     private readonly ILogger<WeatherAdminController> _logger;
+    [FromServices] public IServiceProvider Services { get; set; }
 
     public HomeController(ILogger<WeatherAdminController> logger)
     {

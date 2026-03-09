@@ -10,7 +10,7 @@ namespace ChoccyAdmin.Server.Controllers;
 [TypeScriptGenerator]
 [Authorize(Roles = "Admin")]
 [ReactRoute("/weather/admin")]
-[Route("api/[controller]")]
+[Route("api/[controller]/[action]")]
 public class WeatherAdminController : ControllerBase, IWebPage<string>
 {
     private static readonly string[] Summaries = new[]
@@ -26,7 +26,7 @@ public class WeatherAdminController : ControllerBase, IWebPage<string>
     }
 
     [HttpGet]
-    public WeatherForecast[] Get()
+    public WeatherForecast[] Default()
     {
         return Enumerable.Range(1, 5).Select(index => new WeatherForecast
         {

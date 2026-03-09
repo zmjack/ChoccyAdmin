@@ -18,12 +18,14 @@
 
   <ItemGroup>
     <PackageReference Include="JSend" Version="1.0.11" />
+    <PackageReference Include="LinqSharp" Version="8.0.31" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="7.0.20" />
     <PackageReference Include="Microsoft.AspNetCore.SpaProxy">
       <Version>7.*-*</Version>
     </PackageReference>
-    <PackageReference Include="Prepare" Version="0.0.4" />
-    <PackageReference Include="TypeSharp" Version="3.0.0-alpha61" />
+    <PackageReference Include="Northwnd.Core" Version="1.0.2" />
+    <PackageReference Include="Prepare" Version="0.1.0" />
+    <PackageReference Include="TypeSharp" Version="3.0.0-alpha65" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

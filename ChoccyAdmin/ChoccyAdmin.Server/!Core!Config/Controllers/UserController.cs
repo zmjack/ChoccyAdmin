@@ -19,6 +19,7 @@ public class UserController : Controller
     {
         public required string UserName { get; set; }
         public required string[] Roles { get; set; }
+        public required string[] RoleDescriptions { get; set; }
     }
 
     [HttpGet]
@@ -28,7 +29,8 @@ public class UserController : Controller
         return new()
         {
             UserName = User.Identity?.Name ?? "Unknown",
-            Roles = roles.ToArray(),
+            Roles = [.. roles],
+            RoleDescriptions = [.. from r in roles select BuiltinRole.Map[r]],
         };
     }
 }

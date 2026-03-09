@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ChoccyAdmin/choccyadmin.client/choccyadmin.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ChoccyAdmin/ChoccyAdmin.Server/ChoccyAdmin.Server.csproj" />
+</Solution>

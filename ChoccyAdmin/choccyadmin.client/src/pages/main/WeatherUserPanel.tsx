@@ -7,7 +7,7 @@ function WeatherUserPanel() {
   const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.Models.WeatherForecast[] | undefined>();
 
   useEffect(() => {
-    api.get().then(response => setForecasts(response));
+    api.default().then(data => setForecasts(data));
   }, []);
 
   const contents = forecasts === undefined

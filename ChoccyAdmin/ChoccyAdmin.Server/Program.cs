@@ -1,5 +1,7 @@
+using ChoccyAdmin.Server.Formatters;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.IdentityModel.Tokens;
+using Northwnd;
 using NStandard;
 using System.Text;
 
@@ -8,12 +10,17 @@ namespace ChoccyAdmin.Server;
 public class Program
 {
     internal static readonly SymmetricSecurityKey JwtSecurityKey = new("bede0cf6-2d0c-44b3-b2f7-599987e0c7de".Pipe(Encoding.UTF8.GetBytes));
+    internal static readonly NorthwndMemoryContext DbContext = new();
 
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
+        builder.Services.AddControllers(options =>
+        {
+            options.OutputFormatters.Add(new JsonWithTypeOutputFormatter());
+        });
 
         builder.Services
             .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)

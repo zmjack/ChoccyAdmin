@@ -6,8 +6,23 @@ let api = new ChoccyAdmin.Server.Controllers.WeatherAnyController();
 function WeatherAnyPanel() {
   const [forecasts, setForecasts] = useState<ChoccyAdmin.Server.Models.WeatherForecast[] | undefined>();
 
+  const accept = () => {
+    fetch(`/api/WeatherAny/Accept`, {
+      method: 'GET',
+      headers: {
+        "Accept": "application/json+type",
+      }
+    }).then(async response => {
+      console.log(await response.text());
+    }).catch(reason => {
+      return new Promise((_, reject) => reject(reason));
+    });
+  };
+
   useEffect(() => {
-    api.get().then(response => setForecasts(response));
+    api.default().then(data => setForecasts(data));
+    api.accept("application/json+type").then(data => console.log(data));
+    accept();
   }, []);
 
   const contents = forecasts === undefined

@@ -8,7 +8,7 @@ namespace ChoccyAdmin.Server.Controllers;
 [ApiController]
 [TypeScriptGenerator]
 [ReactRoute("/weather/any")]
-[Route("api/[controller]")]
+[Route("api/[controller]/[action]")]
 public class WeatherAnyController : ControllerBase, IWebPage<string>
 {
     private static readonly string[] Summaries = new[]
@@ -24,7 +24,7 @@ public class WeatherAnyController : ControllerBase, IWebPage<string>
     }
 
     [HttpGet]
-    public WeatherForecast[] Get()
+    public WeatherForecast[] Default()
     {
         return Enumerable.Range(1, 5).Select(index => new WeatherForecast
         {
@@ -37,5 +37,17 @@ public class WeatherAnyController : ControllerBase, IWebPage<string>
     public string Index()
     {
         throw new NotImplementedException();
+    }
+
+    [HttpGet]
+    [Produces("application/json", ["application/json+type"])]
+    public WeatherForecast[] Accept()
+    {
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        }).ToArray();
     }
 }
