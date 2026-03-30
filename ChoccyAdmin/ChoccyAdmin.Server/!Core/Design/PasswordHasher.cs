@@ -4,7 +4,7 @@ namespace ChoccyAdmin.Server.Design;
 
 public static class PasswordHasher
 {
-    private static readonly PasswordHasher<object> Hasher = new PasswordHasher<object>();
+    private static readonly PasswordHasher<object> Hasher = new();
 
     public static string HashPassword(string password) => Hasher.HashPassword(null, password);
     public static PasswordVerificationResult VerifyHashedPassword(string hashedPassword, string providedPassword)

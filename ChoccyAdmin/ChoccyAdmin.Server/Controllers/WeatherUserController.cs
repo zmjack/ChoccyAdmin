@@ -13,10 +13,10 @@ namespace ChoccyAdmin.Server.Controllers;
 [Route("api/[controller]/[action]")]
 public class WeatherUserController : ControllerBase, IWebPage<string>
 {
-    private static readonly string[] Summaries = new[]
-    {
+    private static readonly string[] Summaries =
+    [
         "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
-    };
+    ];
 
     private readonly ILogger<WeatherAdminController> _logger;
 
@@ -28,12 +28,17 @@ public class WeatherUserController : ControllerBase, IWebPage<string>
     [HttpGet]
     public WeatherForecast[] Default()
     {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
-        {
-            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
-        }).ToArray();
+        return
+        [
+            ..
+            from index in Enumerable.Range(1, 5)
+            select new WeatherForecast
+            {
+                Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+                TemperatureC = Random.Shared.Next(-20, 55),
+                Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+            }
+        ];
     }
 
     public string Index()

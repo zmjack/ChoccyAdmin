@@ -33,10 +33,9 @@ public static class ClaimsIdentityExtensions
     /// <returns></returns>
     public static string[] GetClaims(this ClaimsIdentity @this, string claimType)
     {
-        return @this.Claims
+        return [.. @this.Claims
             .Where(x => x.Type == claimType)
-            .Select(x => x.Value)
-            .ToArray();
+            .Select(x => x.Value)];
     }
 
     /// <summary>
