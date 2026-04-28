@@ -1,6 +1,7 @@
 ﻿using ChoccyAdmin.Server.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Reflection;
 using TypeSharp;
 
 namespace ChoccyAdmin.Server.Controllers;
@@ -32,5 +33,15 @@ public class UserController : Controller
             Roles = [.. roles],
             RoleDescriptions = [.. from r in roles select BuiltinRole.Map[r]],
         };
+    }
+
+    [HttpGet]
+    public string Version()
+    {
+        var version = Assembly.GetExecutingAssembly().GetName().Version!;
+        var ver = version.Revision == 0
+            ? $"{version.Major}.{version.Minor}.{version.Build}"
+            : $"{version.Major}.{version.Minor}.{version.Build},{version.Revision}";
+        return ver;
     }
 }

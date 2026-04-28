@@ -1,4 +1,4 @@
-import { Layout } from 'antd';
+import { Layout, Modal } from 'antd';
 import React, { useEffect, useState } from 'react';
 import LogoSVG from './assets/vite.svg';
 import { AppConfig } from './config/AppConfig';
@@ -9,20 +9,34 @@ import {
 } from './!framework/AppMenu';
 import { AppRouterConfig } from './config/AppRouterConfig';
 import { ChoccyAdmin } from './!autogen/api';
-import UserController = ChoccyAdmin.Server.Controllers.UserController;
 import { TopMenu } from './!framework/TopMenu';
 import { AppServer } from './!autogen/AppServer';
+import UserController = ChoccyAdmin.Server.Controllers.UserController;
 
 const { Header, Sider, Content } = Layout;
 
+const userApi = new UserController();
 const App: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
   const [profile, setProfile] = useState<UserController.UserProfile | undefined>();
 
+  const checkVersion = () => {
+    userApi.version().then(version => {
+      if (AppServer.version !== version) {
+        Modal.warning({
+          title: '网页缓存版本不匹配',
+          content: '请刷新页面。',
+          onOk() {
+            checkVersion();
+          },
+        })
+      }
+    });
+  };
+
   useEffect(() => {
-    const userApi = new UserController();
     userApi.profile()
       .then(profile => {
         setProfile(profile);
@@ -39,7 +53,7 @@ const App: React.FC = () => {
           {
             AppServer.tag ? (
               <span className="app-tag">
-                <b style={{ color: 'orange' }}>{AppServer.tag}</b> Assembly {AppServer.version} build {AppServer.build}
+                <b style={{ color: 'orange' }}>{AppServer.tag}</b> Assembly {AppServer.version}
               </span>
             ) : undefined
           }

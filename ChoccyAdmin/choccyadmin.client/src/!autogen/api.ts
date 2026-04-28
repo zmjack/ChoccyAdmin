@@ -111,6 +111,24 @@ export namespace ChoccyAdmin.Server.Controllers {
         return new Promise((_, reject) => reject(reason));
       });
     }
+    async version(): Promise<string | undefined> {
+      return fetch(`/User/Version`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      }).then(async response => {
+        if (typeof $ts_handle_response !== 'undefined') {
+          return await $ts_handle_response(response) as any;
+        }
+        return await response.json() as string | undefined;
+      }).catch(reason => {
+        if (typeof $ts_handle_error !== 'undefined') {
+          return new Promise((_, reject) => reject($ts_handle_error(reason)));
+        }
+        return new Promise((_, reject) => reject(reason));
+      });
+    }
   }
   export class WeatherAdminController {
     async default(): Promise<Array<ChoccyAdmin.Server.Models.WeatherForecast>> {

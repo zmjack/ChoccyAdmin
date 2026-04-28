@@ -30,7 +30,7 @@ class Star {
     return diameter / 2;
   }
 
-  constructor(fps: number, width: number, height: number, maxStars: number) {
+  constructor(fps: number, speed: number, width: number, height: number, maxStars: number,) {
     const random = this.random;
     const maxOrbit = this.maxOrbit;
 
@@ -39,7 +39,7 @@ class Star {
     this.orbitX = width / 2;
     this.orbitY = height / 2;
     this.timePassed = random(0, maxStars);
-    this.speed = random(this.orbitRadius) / (8000 * fps);
+    this.speed = random(this.orbitRadius) / (speed * fps);
     this.alpha = random(2, 10) / 10;
   }
 
@@ -62,16 +62,18 @@ class Star {
 }
 
 export function StarrySky(props: {
-  width: number,
-  height: number,
-  hue: number
-  stars: number,
-  fps?: number,
+  width: number;
+  height: number;
+  hue: number;
+  stars: number;
+  fps?: number;
+  speed?: number;
 }) {
   const canvas = useRef<HTMLCanvasElement | null>(null);
   const _stars = useRef<Star[]>([]);
   const hue = useRef<number>(props.hue);
   const fps = useMemo(() => props.fps ? props.fps : 60, [props.fps]);
+  const speed = useMemo(() => 20000 / (props.speed ?? 1), [props.speed]);
 
   useEffect(() => {
     hue.current = props.hue;
@@ -81,7 +83,7 @@ export function StarrySky(props: {
     _stars.current = [];
     if (!canvas) return;
     for (let i = 0; i < props.stars; i++) {
-      _stars.current.push(new Star(fps, props.width, props.height, props.stars));
+      _stars.current.push(new Star(fps, speed, props.width, props.height, props.stars));
     }
   }, [canvas, props.width, props.height, props.stars]);
 

@@ -1,12 +1,1 @@
-type AppServer = {
-  version: string,
-  build: string,
-  tag: string
-}
-
-export const AppServer: AppServer =
-{
-  version: '1.0.0',
-  build: '26.3.9.1828',
-  tag: 'DEV'
-};
+export const AppServer = { version: '26.4.15.1528', tag: 'Debug' }

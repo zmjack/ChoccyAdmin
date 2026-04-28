@@ -36,7 +36,7 @@ const LoginApp: React.FC = () => {
         setBgHeight(window.innerHeight);
         setStars(Math.round(Math.sqrt(window.innerWidth * window.innerHeight) / 5));
       }} />
-      <StarrySky width={bgWidth} height={bgHeight} hue={hue} stars={stars}></StarrySky>
+      <StarrySky width={bgWidth} height={bgHeight} hue={hue} stars={stars} />
     </div>
     {
       AppConfig.debug ? (<>
